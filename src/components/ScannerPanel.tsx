@@ -5,7 +5,6 @@ import {
   Camera,
   CameraOff,
   CheckCircle2,
-  Clock,
   Loader2,
   RotateCcw,
   Settings,
@@ -126,9 +125,14 @@ export const ScannerPanel: React.FC<ScannerPanelProps> = ({
           jam: data.jam || wit.time,
           nip: employee.nip,
           nama: employee.nama,
-          status: data.status || "Hadir",
+          status:
+            data.status && !/terlambat|tepat/i.test(data.status)
+              ? data.status
+              : "Masuk",
           keterangan:
-            data.keterangan || "Absensi masuk kantor berhasil dicatat.",
+            data.keterangan && !/terlambat|batas masuk/i.test(data.keterangan)
+              ? data.keterangan
+              : `Absen masuk tercatat pada pukul ${data.jam || wit.time} WIT.`,
           kodeQr: scannedQr,
         };
 
@@ -250,41 +254,21 @@ export const ScannerPanel: React.FC<ScannerPanelProps> = ({
   };
 
   if (todayRecord) {
-    const isLate = todayRecord.status.toLowerCase().includes("terlambat");
-    const isOnTime = !isLate;
+    const displayStatus =
+      /terlambat|tepat|hadir/i.test(todayRecord.status)
+        ? "Masuk"
+        : todayRecord.status || "Masuk";
     return (
-      <section
-        className={`rounded-2xl border p-5 shadow-xs ${
-          isOnTime
-            ? "bg-emerald-50 border-emerald-200 text-emerald-950"
-            : "bg-amber-50 border-amber-200 text-amber-950"
-        }`}
-      >
+      <section className="rounded-2xl border p-5 shadow-xs bg-emerald-50 border-emerald-200 text-emerald-950">
         <div className="flex items-start gap-3.5">
-          <div
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
-              isOnTime
-                ? "bg-emerald-600 text-white"
-                : "bg-amber-600 text-white"
-            }`}
-          >
-            {isOnTime ? (
-              <CheckCircle2 className="h-6 w-6" />
-            ) : (
-              <Clock className="h-6 w-6" />
-            )}
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
+            <CheckCircle2 className="h-6 w-6" />
           </div>
           <div className="min-w-0 flex-1">
-            <p
-              className={`text-xs font-semibold ${
-                isOnTime ? "text-emerald-800" : "text-amber-800"
-              }`}
-            >
+            <p className="text-xs font-semibold text-emerald-800">
               Status Kehadiran Hari Ini · Terkunci
             </p>
-            <h2 className="mt-0.5 text-lg font-bold">
-              {todayRecord.status}
-            </h2>
+            <h2 className="mt-0.5 text-lg font-bold">{displayStatus}</h2>
             <p className="mt-1 text-xs leading-relaxed opacity-90">
               {todayRecord.keterangan}
             </p>

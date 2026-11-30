@@ -14,7 +14,7 @@ export interface AttendanceRecord {
   jam: string;
   nip: string;
   nama: string;
-  status: string; // "Hadir" | "Tepat Waktu" | "Terlambat"
+  status: string; // "Masuk"
   keterangan: string;
   kodeQr: string;
 }

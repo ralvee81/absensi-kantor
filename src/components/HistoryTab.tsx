@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { Calendar, CheckCircle2, Clock, Trash2 } from "lucide-react";
+import { Calendar, CheckCircle2, Trash2 } from "lucide-react";
 import { AttendanceRecord } from "../types";
 
 interface HistoryTabProps {
@@ -25,7 +25,7 @@ export const HistoryTab: React.FC<HistoryTabProps> = ({
       <section className="grid grid-cols-2 gap-3">
         <div className="rounded-2xl bg-white p-4 border border-slate-200 shadow-xs">
           <p className="text-[11px] font-medium text-slate-500">
-            Total Kehadiran
+            Total Masuk
           </p>
           <p className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
             {stats.total}
@@ -106,23 +106,16 @@ export const HistoryTab: React.FC<HistoryTabProps> = ({
         ) : (
           <ul className="mt-4 divide-y divide-slate-100">
             {records.map((item) => {
-              const isLate = item.status.toLowerCase().includes("terlambat");
+              const displayStatus =
+                /terlambat|tepat|hadir/i.test(item.status)
+                  ? "Masuk"
+                  : item.status || "Masuk";
               return (
                 <li key={item.id} className="py-3.5 first:pt-1 last:pb-1">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3 min-w-0">
-                      <div
-                        className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                          isLate
-                            ? "bg-amber-50 text-amber-700 border border-amber-200"
-                            : "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                        }`}
-                      >
-                        {isLate ? (
-                          <Clock className="h-4.5 w-4.5" />
-                        ) : (
-                          <CheckCircle2 className="h-4.5 w-4.5" />
-                        )}
+                      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <CheckCircle2 className="h-4.5 w-4.5" />
                       </div>
                       <div className="min-w-0">
                         <p className="text-sm font-bold text-slate-900 tabular-nums">
@@ -141,12 +134,8 @@ export const HistoryTab: React.FC<HistoryTabProps> = ({
                       <p className="font-mono text-sm font-bold text-slate-900 tabular-nums">
                         {item.jam}
                       </p>
-                      <p
-                        className={`mt-0.5 text-xs font-semibold ${
-                          isLate ? "text-amber-700" : "text-emerald-700"
-                        }`}
-                      >
-                        {item.status}
+                      <p className="mt-0.5 text-xs font-semibold text-emerald-700">
+                        {displayStatus}
                       </p>
                     </div>
                   </div>

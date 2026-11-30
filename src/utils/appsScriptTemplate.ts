@@ -80,7 +80,7 @@ function doPost(e) {
     const bulan = Utilities.formatDate(sekarang, ZONA_WAKTU, "MMMM yyyy");
     const jam = Utilities.formatDate(sekarang, ZONA_WAKTU, "HH:mm:ss");
 
-    const status = "Hadir";
+    const status = "Masuk";
     const keterangan = "Absen masuk tercatat pada pukul " + jam + " WIT.";
 
     const sheet = getOrCreateSheet();
