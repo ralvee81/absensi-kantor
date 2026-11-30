@@ -41,6 +41,8 @@ export const ScannerPanel: React.FC<ScannerPanelProps> = ({
   const [isScanning, setIsScanning] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [scanError, setScanError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [pendingQrCode, setPendingQrCode] = useState<string | null>(null);
   const [cameraError, setCameraError] = useState<string | null>(null);
 
   const scannerRef = useRef<Html5Qrcode | null>(null);
@@ -83,10 +85,13 @@ export const ScannerPanel: React.FC<ScannerPanelProps> = ({
       if (!employee) return;
       setIsSubmitting(true);
       setScanError(null);
+      setSubmitError(null);
+      setPendingQrCode(scannedQr);
 
       try {
         const response = await fetch(config.scriptUrl, {
           method: "POST",
+          redirect: "follow",
           body: JSON.stringify({
             nip: employee.nip,
             nama: employee.nama,
@@ -101,7 +106,7 @@ export const ScannerPanel: React.FC<ScannerPanelProps> = ({
           data = JSON.parse(rawText) as AppsScriptResponse;
         } catch {
           throw new Error(
-            "Respons server Google Apps Script bukan format JSON yang valid. Pastikan Web App di-deploy dengan akses 'Anyone' (Siapa saja)."
+            "Respons Google Apps Script bukan JSON yang valid (kemungkinan akses Web App belum diatur ke 'Siapa saja / Anyone')."
           );
         }
 
@@ -128,13 +133,17 @@ export const ScannerPanel: React.FC<ScannerPanelProps> = ({
           kodeQr: scannedQr,
         };
 
+        setPendingQrCode(null);
         onRecordSaved(newRecord);
       } catch (err) {
-        const message =
-          err instanceof Error
-            ? err.message
-            : "Gagal mengirim data ke server Google Sheets. Periksa koneksi internet Anda.";
-        setScanError(message);
+        const rawMsg = err instanceof Error ? err.message : "";
+        const isFetchBlocked =
+          /failed to fetch|networkerror|load failed/i.test(rawMsg);
+        const message = isFetchBlocked
+          ? "Gagal terhubung ke Google Apps Script (Failed to fetch). Pastikan internet aktif dan pada Google Apps Script > Deploy > Kelola deployment, bagian 'Yang memiliki akses' (Who has access) sudah dipilih 'Siapa saja' (Anyone)."
+          : rawMsg ||
+            "Gagal mengirim data ke server Google Sheets. Periksa koneksi internet Anda.";
+        setSubmitError(message);
       } finally {
         setIsSubmitting(false);
         lockRef.current = false;
@@ -154,6 +163,8 @@ export const ScannerPanel: React.FC<ScannerPanelProps> = ({
       if (trimmedCode !== config.officeQrCode) {
         playErrorBeep();
         triggerErrorVibration();
+        setSubmitError(null);
+        setPendingQrCode(null);
         setScanError(
           `QR Code tidak valid ("${trimmedCode.slice(0, 48)}${trimmedCode.length > 48 ? "..." : ""}"). Pastikan Anda memindai QR Code resmi lokasi kantor DAPEN BPDMM.`
         );
@@ -179,6 +190,8 @@ export const ScannerPanel: React.FC<ScannerPanelProps> = ({
     }
 
     setScanError(null);
+    setSubmitError(null);
+    setPendingQrCode(null);
     setCameraError(null);
     lockRef.current = false;
 
@@ -409,8 +422,35 @@ export const ScannerPanel: React.FC<ScannerPanelProps> = ({
           <div className="flex items-start gap-2.5">
             <AlertCircle className="h-4 w-4 shrink-0 text-red-700 mt-0.5" />
             <div className="flex-1">
-              <p className="font-bold text-red-900">Pemindaian Ditolak</p>
+              <p className="font-bold text-red-900">QR Code Tidak Valid</p>
               <p className="mt-1 leading-relaxed text-red-800">{scanError}</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {submitError && (
+        <div
+          role="alert"
+          className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-900"
+        >
+          <div className="flex items-start gap-2.5">
+            <ShieldAlert className="h-4 w-4 shrink-0 text-red-700 mt-0.5" />
+            <div className="flex-1">
+              <p className="font-bold text-red-900">
+                Gagal Mengirim ke Google Sheets
+              </p>
+              <p className="mt-1 leading-relaxed text-red-800">{submitError}</p>
+              {pendingQrCode && !isSubmitting && (
+                <button
+                  type="button"
+                  onClick={() => void submitAttendance(pendingQrCode)}
+                  className="mt-2.5 inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-red-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-800 cursor-pointer"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Coba Kirim Ulang</span>
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -439,7 +479,7 @@ export const ScannerPanel: React.FC<ScannerPanelProps> = ({
             onClick={() => void startScanner()}
             className="inline-flex w-full min-h-[48px] items-center justify-center gap-2 rounded-xl bg-blue-800 px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-900 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 active:scale-[0.99] cursor-pointer"
           >
-            {scanError ? (
+            {scanError || submitError ? (
               <>
                 <RotateCcw className="h-4 w-4" />
                 <span>Scan Ulang QR Kantor</span>

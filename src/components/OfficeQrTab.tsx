@@ -203,12 +203,16 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
         message: `Server merespons status ${res.status}. Pastikan akses Web App diatur ke "Anyone" (Siapa saja).`,
       });
     } catch (err) {
+      const rawMsg = err instanceof Error ? err.message : "";
+      const isFetchBlocked =
+        /failed to fetch|networkerror|load failed/i.test(rawMsg);
       setTestStatus({
         type: "error",
-        message:
-          err instanceof Error
-            ? `Gagal terhubung: ${err.message}`
-            : "Tidak dapat menghubungi URL Google Apps Script.",
+        message: isFetchBlocked
+          ? "Gagal terhubung (Failed to fetch). Pastikan Web App Google Apps Script di-deploy dengan 'Yang memiliki akses: Siapa saja (Anyone)', bukan 'Hanya saya'."
+          : rawMsg
+          ? `Gagal terhubung: ${rawMsg}`
+          : "Tidak dapat menghubungi URL Google Apps Script.",
       });
     }
   };
