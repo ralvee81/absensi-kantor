@@ -10,13 +10,8 @@
   "theme_color": "#1e3a8a",
   "background_color": "#f1f5f9",
   "lang": "id",
+  "prefer_related_applications": false,
   "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
     {
       "src": "./pwa-192x192.png",
       "sizes": "192x192",
@@ -34,6 +29,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }

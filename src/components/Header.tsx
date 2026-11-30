@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Download, Plus, Share, ShieldCheck, WifiOff, X } from "lucide-react";
+import { Download, Plus, Share, ShieldCheck, Smartphone, WifiOff, X } from "lucide-react";
 import { usePWAInstall } from "../hooks/usePWAInstall";
 import { useOnlineStatus } from "../hooks/useOnlineStatus";
 import { getWitDateParts } from "../utils/date";
@@ -11,7 +11,9 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ namaInstansi }) => {
   const [now, setNow] = useState<Date>(() => new Date());
   const [showIOSGuide, setShowIOSGuide] = useState(false);
-  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+  const [showAndroidGuide, setShowAndroidGuide] = useState(false);
+  const { isInstallable, isInstalled, isIOS, isAndroid, install } =
+    usePWAInstall();
   const isOnline = useOnlineStatus();
 
   useEffect(() => {
@@ -62,6 +64,17 @@ export const Header: React.FC<HeaderProps> = ({ namaInstansi }) => {
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Instal di iPhone</span>
+                </button>
+              )}
+
+              {!isInstalled && !isInstallable && isAndroid && (
+                <button
+                  type="button"
+                  onClick={() => setShowAndroidGuide(true)}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-white/15 border border-white/20 px-3 py-2 text-xs font-medium text-white transition hover:bg-white/25 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Smartphone className="h-3.5 w-3.5" />
+                  <span>Cara Instal</span>
                 </button>
               )}
             </div>
@@ -162,6 +175,96 @@ export const Header: React.FC<HeaderProps> = ({ namaInstansi }) => {
             <button
               type="button"
               onClick={() => setShowIOSGuide(false)}
+              className="mt-5 w-full min-h-[44px] rounded-xl bg-blue-800 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-900 cursor-pointer"
+            >
+              Mengerti
+            </button>
+          </div>
+        </div>
+      )}
+
+      {showAndroidGuide && (
+        <div
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 print:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="android-guide-title"
+        >
+          <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl border border-slate-200">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h2
+                  id="android-guide-title"
+                  className="text-base font-bold text-slate-900"
+                >
+                  Cara Instal di Android / Xiaomi
+                </h2>
+                <p className="mt-1 text-xs text-slate-500">
+                  Jika tombol instal otomatis tidak muncul
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAndroidGuide(false)}
+                className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 cursor-pointer"
+                aria-label="Tutup panduan"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <ol className="mt-4 space-y-3 text-sm text-slate-700">
+              <li className="flex items-start gap-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-900 text-xs font-bold text-white">
+                  1
+                </span>
+                <span>
+                  Pastikan membuka alamat Vercel melalui aplikasi{" "}
+                  <strong className="font-semibold text-slate-900">
+                    Google Chrome
+                  </strong>
+                  , bukan browser bawaan MIUI atau peramban di dalam WhatsApp.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-900 text-xs font-bold text-white">
+                  2
+                </span>
+                <span>
+                  Ketuk ikon{" "}
+                  <strong className="font-semibold text-slate-900">
+                    titik tiga (⋮)
+                  </strong>{" "}
+                  di pojok kanan atas Chrome, lalu pilih{" "}
+                  <strong className="font-semibold text-slate-900">
+                    Tambahkan ke Layar utama
+                  </strong>{" "}
+                  atau{" "}
+                  <strong className="font-semibold text-slate-900">
+                    Instal aplikasi
+                  </strong>
+                  .
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-900 text-xs font-bold text-white">
+                  3
+                </span>
+                <span>
+                  <strong>Khusus HP Xiaomi / Redmi (MIUI):</strong> Jika ikon
+                  tidak muncul di layar utama, buka{" "}
+                  <em>
+                    Setelan &rarr; Aplikasi &rarr; Kelola aplikasi &rarr; Chrome
+                    &rarr; Perizinan lainnya &rarr; Pintasan layar utama
+                  </em>{" "}
+                  lalu pilih <strong>Selalu izinkan</strong>.
+                </span>
+              </li>
+            </ol>
+
+            <button
+              type="button"
+              onClick={() => setShowAndroidGuide(false)}
               className="mt-5 w-full min-h-[44px] rounded-xl bg-blue-800 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-900 cursor-pointer"
             >
               Mengerti

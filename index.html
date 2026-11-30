@@ -23,6 +23,13 @@
   </head>
   <body class="bg-slate-100 text-slate-900 antialiased selection:bg-blue-900 selection:text-white">
     <div id="root"></div>
+    <script>
+      window.__deferredInstallPrompt = null;
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        window.__deferredInstallPrompt = e;
+      });
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
