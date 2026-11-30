@@ -96,11 +96,8 @@ export default function App() {
                     melakukan pemindaian.
                   </li>
                   <li>
-                    Batas waktu absensi tepat waktu ditetapkan pukul{" "}
-                    <span className="font-mono font-semibold text-slate-900">
-                      {config.batasJamMasuk} WIT
-                    </span>
-                    .
+                    Pindai QR Code resmi yang terpasang di lokasi kantor DAPEN
+                    BPDMM.
                   </li>
                   <li>
                     Sistem mengunci pemindaian secara otomatis setelah absensi

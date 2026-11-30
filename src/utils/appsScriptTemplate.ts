@@ -54,7 +54,6 @@ function doPost(e) {
     const nip = String(payload.nip || "").trim();
     const nama = String(payload.nama || "").trim();
     const kodeQr = String(payload.kode_qr || "").trim();
-    const batasJam = String(payload.batas_jam || "08:00").trim();
 
     if (!nip || !nama) {
       return jsonResponse({
@@ -80,12 +79,9 @@ function doPost(e) {
     const tanggal = Utilities.formatDate(sekarang, ZONA_WAKTU, "dd/MM/yyyy");
     const bulan = Utilities.formatDate(sekarang, ZONA_WAKTU, "MMMM yyyy");
     const jam = Utilities.formatDate(sekarang, ZONA_WAKTU, "HH:mm:ss");
-    const jamMenit = Utilities.formatDate(sekarang, ZONA_WAKTU, "HH:mm");
 
-    const status = jamMenit <= batasJam ? "Tepat Waktu" : "Terlambat";
-    const keterangan = status === "Tepat Waktu"
-      ? "Absen masuk tercatat tepat waktu pada pukul " + jam + " WIT."
-      : "Absen masuk tercatat terlambat (batas masuk pukul " + batasJam + " WIT).";
+    const status = "Hadir";
+    const keterangan = "Absen masuk tercatat pada pukul " + jam + " WIT.";
 
     const sheet = getOrCreateSheet();
     sheet.appendRow([

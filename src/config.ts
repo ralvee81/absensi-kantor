@@ -1,7 +1,6 @@
 export const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTasnnob1UNbAUf9OA7SLkFza0vEovIdWZBLD4zlTPZuDTp7-wWaVHsVHhIGgNFPNu/exec";
 export const OFFICE_QR_CODE = "DAPEN-BPDMM-KANTOR-2026";
 export const NAMA_INSTANSI = "Absensi DAPEN BPDMM";
-export const BATAS_JAM_MASUK = "08:00";
 export const ADMIN_PIN = "123456";
 
 export const STORAGE_KEYS = {
@@ -14,7 +13,6 @@ export interface AppRuntimeConfig {
   scriptUrl: string;
   officeQrCode: string;
   namaInstansi: string;
-  batasJamMasuk: string;
   adminPin: string;
   isScriptConfigured: boolean;
   hasOverrides: boolean;
@@ -23,7 +21,6 @@ export interface AppRuntimeConfig {
 export interface ConfigOverrides {
   scriptUrl?: string;
   officeQrCode?: string;
-  batasJamMasuk?: string;
 }
 
 export function getActiveConfig(): AppRuntimeConfig {
@@ -39,19 +36,15 @@ export function getActiveConfig(): AppRuntimeConfig {
 
   const scriptUrl = (overrides.scriptUrl ?? SCRIPT_URL).trim();
   const officeQrCode = (overrides.officeQrCode ?? OFFICE_QR_CODE).trim() || OFFICE_QR_CODE;
-  const batasJamMasuk = (overrides.batasJamMasuk ?? BATAS_JAM_MASUK).trim() || BATAS_JAM_MASUK;
 
   return {
     scriptUrl,
     officeQrCode,
     namaInstansi: NAMA_INSTANSI,
-    batasJamMasuk,
     adminPin: ADMIN_PIN,
     isScriptConfigured:
       Boolean(scriptUrl) && scriptUrl !== "TEMPEL_URL_WEB_APP_APPS_SCRIPT_DISINI",
-    hasOverrides: Boolean(
-      overrides.scriptUrl || overrides.officeQrCode || overrides.batasJamMasuk
-    ),
+    hasOverrides: Boolean(overrides.scriptUrl || overrides.officeQrCode),
   };
 }
 
@@ -62,9 +55,6 @@ export function saveConfigOverrides(overrides: ConfigOverrides): AppRuntimeConfi
   }
   if (overrides.officeQrCode && overrides.officeQrCode.trim() !== OFFICE_QR_CODE) {
     clean.officeQrCode = overrides.officeQrCode.trim();
-  }
-  if (overrides.batasJamMasuk && overrides.batasJamMasuk.trim() !== BATAS_JAM_MASUK) {
-    clean.batasJamMasuk = overrides.batasJamMasuk.trim();
   }
 
   if (Object.keys(clean).length === 0) {

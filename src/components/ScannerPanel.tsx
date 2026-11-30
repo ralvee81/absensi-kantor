@@ -96,7 +96,6 @@ export const ScannerPanel: React.FC<ScannerPanelProps> = ({
             nip: employee.nip,
             nama: employee.nama,
             kode_qr: scannedQr,
-            batas_jam: config.batasJamMasuk,
           }),
         });
 
@@ -127,7 +126,7 @@ export const ScannerPanel: React.FC<ScannerPanelProps> = ({
           jam: data.jam || wit.time,
           nip: employee.nip,
           nama: employee.nama,
-          status: data.status || "Tepat Waktu",
+          status: data.status || "Hadir",
           keterangan:
             data.keterangan || "Absensi masuk kantor berhasil dicatat.",
           kodeQr: scannedQr,
@@ -149,7 +148,7 @@ export const ScannerPanel: React.FC<ScannerPanelProps> = ({
         lockRef.current = false;
       }
     },
-    [config.batasJamMasuk, config.scriptUrl, employee, onRecordSaved]
+    [config.scriptUrl, employee, onRecordSaved]
   );
 
   const handleDecodedQr = useCallback(
@@ -251,7 +250,8 @@ export const ScannerPanel: React.FC<ScannerPanelProps> = ({
   };
 
   if (todayRecord) {
-    const isOnTime = todayRecord.status.toLowerCase().includes("tepat");
+    const isLate = todayRecord.status.toLowerCase().includes("terlambat");
+    const isOnTime = !isLate;
     return (
       <section
         className={`rounded-2xl border p-5 shadow-xs ${
@@ -337,10 +337,7 @@ export const ScannerPanel: React.FC<ScannerPanelProps> = ({
           </h2>
           <p className="mt-1 text-xs text-slate-600 leading-relaxed">
             Arahkan kamera belakang ke QR Code resmi yang terpasang di pintu
-            masuk kantor · Batas masuk pukul{" "}
-            <span className="font-mono font-semibold text-slate-800">
-              {config.batasJamMasuk} WIT
-            </span>
+            masuk kantor DAPEN BPDMM.
           </p>
         </div>
       </div>

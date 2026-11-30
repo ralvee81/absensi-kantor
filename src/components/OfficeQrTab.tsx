@@ -41,7 +41,6 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
   // Admin Settings Form state
   const [scriptUrlInput, setScriptUrlInput] = useState(config.scriptUrl);
   const [officeQrInput, setOfficeQrInput] = useState(config.officeQrCode);
-  const [batasJamInput, setBatasJamInput] = useState(config.batasJamMasuk);
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
 
   // Connection test state
@@ -102,7 +101,7 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
     ctx.fillStyle = "#475569";
     ctx.font = "500 22px sans-serif";
     ctx.fillText(
-      `Pindai menggunakan aplikasi PWA Absensi · Batas Masuk ${config.batasJamMasuk} WIT`,
+      "Pindai menggunakan aplikasi PWA Absensi DAPEN BPDMM",
       width / 2,
       995
     );
@@ -133,7 +132,6 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
       setPinInput("");
       setScriptUrlInput(config.scriptUrl);
       setOfficeQrInput(config.officeQrCode);
-      setBatasJamInput(config.batasJamMasuk);
     } else {
       setPinError("PIN Admin tidak sesuai. Silakan periksa kembali.");
     }
@@ -144,7 +142,6 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
     const updated = saveConfigOverrides({
       scriptUrl: scriptUrlInput,
       officeQrCode: officeQrInput,
-      batasJamMasuk: batasJamInput,
     });
     onConfigUpdated(updated);
     setSaveNotice("Pengaturan berhasil disimpan di perangkat ini.");
@@ -157,7 +154,6 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
     onConfigUpdated(reset);
     setScriptUrlInput(reset.scriptUrl);
     setOfficeQrInput(reset.officeQrCode);
-    setBatasJamInput(reset.batasJamMasuk);
     setSaveNotice("Konfigurasi dikembalikan ke nilai bawaan (src/config.ts).");
     setTestStatus({ type: "idle", message: "" });
   };
@@ -260,7 +256,7 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
               {config.officeQrCode}
             </p>
             <p className="mt-1.5 text-xs text-slate-500">
-              Batas jam masuk tercatat: {config.batasJamMasuk} WIT
+              Pindai QR ini saat tiba di kantor DAPEN BPDMM
             </p>
           </div>
 
@@ -388,37 +384,20 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label
-                      htmlFor="batas-jam-input"
-                      className="block text-xs font-semibold text-slate-700 mb-1.5"
-                    >
-                      Batas Jam Masuk (WIT)
-                    </label>
-                    <input
-                      id="batas-jam-input"
-                      type="time"
-                      value={batasJamInput}
-                      onChange={(e) => setBatasJamInput(e.target.value)}
-                      className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-mono text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/20"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="office-qr-input"
-                      className="block text-xs font-semibold text-slate-700 mb-1.5"
-                    >
-                      Kode QR Lokasi Kantor
-                    </label>
-                    <input
-                      id="office-qr-input"
-                      type="text"
-                      value={officeQrInput}
-                      onChange={(e) => setOfficeQrInput(e.target.value)}
-                      className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-mono text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/20"
-                    />
-                  </div>
+                <div>
+                  <label
+                    htmlFor="office-qr-input"
+                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                  >
+                    Kode QR Lokasi Kantor
+                  </label>
+                  <input
+                    id="office-qr-input"
+                    type="text"
+                    value={officeQrInput}
+                    onChange={(e) => setOfficeQrInput(e.target.value)}
+                    className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-mono text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/20"
+                  />
                 </div>
 
                 {saveNotice && (
@@ -566,10 +545,6 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
             Ketentuan Absensi Masuk:
           </p>
           <ul className="mt-2 space-y-1 text-sm text-slate-700 list-disc pl-5">
-            <li>
-              Batas jam masuk tepat waktu adalah pukul{" "}
-              <strong>{config.batasJamMasuk} WIT</strong>.
-            </li>
             <li>
               Pastikan NIP dan Nama Pegawai pada perangkat Anda sudah benar
               sebelum memindai.
