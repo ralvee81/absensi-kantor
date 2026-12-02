@@ -6,9 +6,12 @@
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
-  html {
+  html,
+  body {
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
+    max-width: 100%;
+    overflow-x: hidden;
   }
 
   code, pre, .font-mono {
@@ -24,14 +27,30 @@
   padding-top: env(safe-area-inset-top);
 }
 
+/* Pastikan feed kamera html5-qrcode selalu pas di layar HP tanpa overflow */
+#dapen-qr-reader,
+#dapen-qr-reader > div,
+#dapen-qr-reader video {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+#dapen-qr-reader video {
+  height: auto !important;
+  object-fit: cover;
+  display: block;
+}
+
 @media print {
   @page {
     size: A4 portrait;
     margin: 12mm;
   }
 
+  html,
   body {
     background: #ffffff !important;
     color: #0f172a !important;
+    overflow: visible !important;
   }
 }

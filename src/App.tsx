@@ -136,10 +136,10 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-100 text-slate-900">
+    <div className="min-h-dvh w-full max-w-full overflow-x-hidden flex flex-col bg-slate-100 text-slate-900">
       <Header namaInstansi={config.namaInstansi} />
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-5 pb-24 sm:px-6 print:p-0 print:max-w-none">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-3.5 py-4 pb-28 sm:px-6 sm:py-5 print:p-0 print:max-w-none">
         {activeTab === "scan" && (
           <div className="space-y-4 lg:grid lg:grid-cols-12 lg:gap-6 lg:space-y-0 items-start">
             <div className="space-y-4 lg:col-span-5">

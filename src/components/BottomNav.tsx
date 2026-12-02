@@ -18,7 +18,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
     label: string;
     icon: React.FC<{ className?: string }>;
   }[] = [
-    { id: "scan", label: "Scan Absensi", icon: ScanLine },
+    { id: "scan", label: "Scan Absen", icon: ScanLine },
     { id: "riwayat", label: "Riwayat", icon: History },
     { id: "qr_kantor", label: "QR Kantor", icon: QrCode },
   ];
@@ -26,9 +26,9 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   return (
     <nav
       aria-label="Navigasi utama"
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md print:hidden pb-safe"
+      className="fixed bottom-0 left-0 right-0 z-40 w-full border-t border-slate-200 bg-white/95 backdrop-blur-md shadow-[0_-4px_16px_rgba(15,23,42,0.06)] print:hidden pb-safe"
     >
-      <div className="mx-auto grid max-w-5xl grid-cols-4 items-center h-16 px-1.5 sm:px-2">
+      <div className="mx-auto grid w-full max-w-5xl grid-cols-4 items-center min-h-[64px] px-1 sm:px-2">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -38,22 +38,22 @@ export const BottomNav: React.FC<BottomNavProps> = ({
               type="button"
               onClick={() => onChangeTab(tab.id)}
               aria-current={isActive ? "page" : undefined}
-              className={`flex flex-col items-center justify-center min-h-[48px] rounded-xl px-1 py-1 transition-colors cursor-pointer ${
+              className={`flex min-w-0 flex-col items-center justify-center min-h-[52px] rounded-xl px-0.5 py-1 transition-colors cursor-pointer ${
                 isActive
-                  ? "text-blue-800"
-                  : "text-slate-500 hover:text-slate-800"
+                  ? "text-blue-900"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               <div
                 className={`flex items-center justify-center rounded-lg px-2.5 py-1 transition-colors ${
-                  isActive ? "bg-blue-50 text-blue-800" : "bg-transparent"
+                  isActive ? "bg-blue-100 text-blue-900" : "bg-transparent"
                 }`}
               >
-                <Icon className="h-5 w-5" />
+                <Icon className="h-5 w-5 shrink-0" />
               </div>
               <span
-                className={`mt-0.5 text-[11px] whitespace-nowrap tracking-tight ${
-                  isActive ? "font-bold text-blue-900" : "font-medium"
+                className={`mt-0.5 max-w-full truncate px-0.5 text-[10.5px] sm:text-xs leading-tight tracking-tight ${
+                  isActive ? "font-bold text-blue-950" : "font-medium"
                 }`}
               >
                 {tab.label}
@@ -65,12 +65,12 @@ export const BottomNav: React.FC<BottomNavProps> = ({
         <button
           type="button"
           onClick={onRequestExit}
-          className="flex flex-col items-center justify-center min-h-[48px] rounded-xl px-1 py-1 text-slate-500 transition-colors hover:text-red-700 cursor-pointer"
+          className="flex min-w-0 flex-col items-center justify-center min-h-[52px] rounded-xl px-0.5 py-1 text-slate-600 transition-colors hover:text-red-700 cursor-pointer"
         >
           <div className="flex items-center justify-center rounded-lg px-2.5 py-1">
-            <LogOut className="h-5 w-5" />
+            <LogOut className="h-5 w-5 shrink-0" />
           </div>
-          <span className="mt-0.5 text-[11px] font-medium whitespace-nowrap tracking-tight">
+          <span className="mt-0.5 max-w-full truncate px-0.5 text-[10.5px] sm:text-xs font-medium leading-tight tracking-tight">
             Keluar
           </span>
         </button>

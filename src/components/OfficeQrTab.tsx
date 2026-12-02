@@ -284,19 +284,20 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
           <div className="mt-5 flex flex-col items-center">
             <div
               ref={qrCanvasWrapperRef}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+              className="max-w-full rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-xs"
             >
               <QRCodeCanvas
                 value={config.officeQrCode}
-                size={240}
+                size={216}
                 level="H"
                 includeMargin={true}
                 bgColor="#ffffff"
                 fgColor="#0f172a"
+                className="max-w-full h-auto"
               />
             </div>
 
-            <p className="mt-3 font-mono text-xs font-bold tracking-wide text-slate-800 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+            <p className="mt-3 max-w-full break-all font-mono text-xs font-bold tracking-wide text-slate-800 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 text-center">
               {config.officeQrCode}
             </p>
             <p className="mt-1.5 text-xs text-slate-500">
@@ -564,7 +565,7 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
                   </li>
                 </ol>
 
-                <pre className="mt-3 max-h-64 overflow-auto rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-[11px] leading-relaxed text-slate-100 font-mono">
+                <pre className="mt-3 w-full max-w-full max-h-64 overflow-auto rounded-xl border border-slate-200 bg-slate-950 p-3.5 text-[11px] leading-relaxed text-slate-100 font-mono">
                   <code>{APPS_SCRIPT_CODE}</code>
                 </pre>
               </div>

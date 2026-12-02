@@ -28,31 +28,31 @@ export const Header: React.FC<HeaderProps> = ({ namaInstansi }) => {
   return (
     <>
       <header className="bg-gradient-to-br from-blue-900 via-blue-900 to-blue-950 text-white shadow-sm print:hidden pt-safe">
-        <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 border border-white/15">
-                <ShieldCheck className="h-6 w-6 text-amber-300" />
+        <div className="mx-auto max-w-5xl px-3.5 py-3.5 sm:px-6 sm:py-4">
+          <div className="flex items-center justify-between gap-2.5">
+            <div className="flex flex-1 items-center gap-2.5 sm:gap-3 min-w-0">
+              <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 border border-white/15">
+                <ShieldCheck className="h-5 w-5 sm:h-6 sm:w-6 text-amber-300" />
               </div>
-              <div className="min-w-0">
-                <h1 className="text-base sm:text-lg font-bold tracking-tight text-white truncate">
+              <div className="min-w-0 flex-1">
+                <h1 className="text-sm sm:text-lg font-bold tracking-tight text-white truncate">
                   {namaInstansi}
                 </h1>
-                <p className="text-xs text-blue-100/90 truncate">
+                <p className="text-[11px] sm:text-xs text-blue-100/90 truncate">
                   Dana Pensiun PT. Bank Maluku dan Maluku Utara
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               {!isInstalled && isInstallable && (
                 <button
                   type="button"
                   onClick={install}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-amber-400 px-3 py-2 text-xs font-semibold text-blue-950 shadow-sm transition hover:bg-amber-300 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex min-h-[38px] sm:min-h-[40px] items-center gap-1 rounded-xl bg-amber-400 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-blue-950 shadow-sm transition hover:bg-amber-300 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" />
-                  <span>Instal Aplikasi</span>
+                  <span>Instal</span>
                 </button>
               )}
 
@@ -60,10 +60,10 @@ export const Header: React.FC<HeaderProps> = ({ namaInstansi }) => {
                 <button
                   type="button"
                   onClick={() => setShowIOSGuide(true)}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-white/15 border border-white/20 px-3 py-2 text-xs font-medium text-white transition hover:bg-white/25 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex min-h-[38px] sm:min-h-[40px] items-center gap-1 rounded-xl bg-white/15 border border-white/20 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-white transition hover:bg-white/25 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Download className="h-3.5 w-3.5" />
-                  <span>Instal di iPhone</span>
+                  <span>Instal iOS</span>
                 </button>
               )}
 
@@ -71,7 +71,7 @@ export const Header: React.FC<HeaderProps> = ({ namaInstansi }) => {
                 <button
                   type="button"
                   onClick={() => setShowAndroidGuide(true)}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-white/15 border border-white/20 px-3 py-2 text-xs font-medium text-white transition hover:bg-white/25 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex min-h-[38px] sm:min-h-[40px] items-center gap-1 rounded-xl bg-white/15 border border-white/20 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-white transition hover:bg-white/25 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Smartphone className="h-3.5 w-3.5" />
                   <span>Cara Instal</span>
@@ -80,15 +80,15 @@ export const Header: React.FC<HeaderProps> = ({ namaInstansi }) => {
             </div>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3">
-            <p className="text-xs sm:text-sm font-medium text-blue-100">
+          <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-white/15 pt-2.5">
+            <p className="text-[11px] sm:text-sm font-medium text-blue-100 truncate">
               {wit.fullDate}
             </p>
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-mono text-lg sm:text-xl font-bold tracking-tight tabular-nums text-white">
+            <div className="flex items-baseline gap-1 shrink-0">
+              <span className="font-mono text-base sm:text-xl font-bold tracking-tight tabular-nums text-white">
                 {wit.time}
               </span>
-              <span className="text-[11px] font-semibold text-amber-300">
+              <span className="text-[10px] sm:text-[11px] font-semibold text-amber-300">
                 WIT
               </span>
             </div>
