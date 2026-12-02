@@ -1,4 +1,4 @@
-export const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTasnnob1UNbAUf9OA7SLkFza0vEovIdWZBLD4zlTPZuDTp7-wWaVHsVHhIGgNFPNu/exec";
+export const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx6_05_YMcvD33PpAJ9SgflcRCJH318uOe-5XjX8ehvAsnlf_YFu1cn5L7nOFD6GF12/exec";
 export const OFFICE_QR_CODE = "DAPEN-BPDMM-KANTOR-2026";
 export const NAMA_INSTANSI = "Absensi DAPEN BPDMM";
 export const ADMIN_PIN = "123456";
