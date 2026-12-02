@@ -11,7 +11,10 @@ import {
   Printer,
   RotateCcw,
   Save,
+  ShieldAlert,
+  Trash2,
   Unlock,
+  User,
   Wifi,
 } from "lucide-react";
 import {
@@ -24,19 +27,22 @@ import { APPS_SCRIPT_CODE } from "../utils/appsScriptTemplate";
 interface OfficeQrTabProps {
   config: AppRuntimeConfig;
   onConfigUpdated: (newConfig: AppRuntimeConfig) => void;
+  onResetApplication: () => void;
 }
 
 export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
   config,
   onConfigUpdated,
+  onResetApplication,
 }) => {
   const qrCanvasWrapperRef = useRef<HTMLDivElement | null>(null);
 
-  // Admin PIN Lock state
+  // Admin Login Lock state
   const [isUnlocked, setIsUnlocked] = useState(false);
-  const [pinInput, setPinInput] = useState("");
-  const [showPin, setShowPin] = useState(false);
-  const [pinError, setPinError] = useState("");
+  const [adminUserInput, setAdminUserInput] = useState("");
+  const [adminPassInput, setAdminPassInput] = useState("");
+  const [showAdminPass, setShowAdminPass] = useState(false);
+  const [authError, setAuthError] = useState("");
 
   // Admin Settings Form state
   const [scriptUrlInput, setScriptUrlInput] = useState(config.scriptUrl);
@@ -51,6 +57,13 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
 
   // Copy Apps Script state
   const [copiedScript, setCopiedScript] = useState(false);
+
+  // Admin Reset Application (Special Password) state
+  const [showResetModal, setShowResetModal] = useState(false);
+  const [resetUsername, setResetUsername] = useState("");
+  const [resetPassword, setResetPassword] = useState("");
+  const [showResetPassword, setShowResetPassword] = useState(false);
+  const [resetError, setResetError] = useState("");
 
   const handleDownloadPng = () => {
     const sourceCanvas = qrCanvasWrapperRef.current?.querySelector("canvas");
@@ -124,16 +137,20 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
     window.print();
   };
 
-  const handleUnlockPin = (e: React.FormEvent) => {
+  const handleUnlockAdmin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (pinInput.trim() === config.adminPin) {
+    if (
+      adminUserInput.trim() === config.adminUsername &&
+      adminPassInput === config.adminPassword
+    ) {
       setIsUnlocked(true);
-      setPinError("");
-      setPinInput("");
+      setAuthError("");
+      setAdminUserInput("");
+      setAdminPassInput("");
       setScriptUrlInput(config.scriptUrl);
       setOfficeQrInput(config.officeQrCode);
     } else {
-      setPinError("PIN Admin tidak sesuai. Silakan periksa kembali.");
+      setAuthError("User Admin atau Password tidak sesuai. Silakan periksa kembali.");
     }
   };
 
@@ -223,6 +240,33 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
     }
   };
 
+  const handleOpenResetModal = () => {
+    setResetUsername("");
+    setResetPassword("");
+    setResetError("");
+    setShowResetPassword(false);
+    setShowResetModal(true);
+  };
+
+  const handleConfirmResetApplication = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (
+      resetUsername.trim() !== config.adminUsername ||
+      resetPassword !== config.adminPassword
+    ) {
+      setResetError(
+        "User atau Password Admin tidak valid. Reset aplikasi dibatalkan."
+      );
+      return;
+    }
+    setShowResetModal(false);
+    setResetUsername("");
+    setResetPassword("");
+    setResetError("");
+    setIsUnlocked(false);
+    onResetApplication();
+  };
+
   return (
     <>
       <div className="space-y-5 print:hidden">
@@ -298,7 +342,7 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
                 <p className="text-xs text-slate-500">
                   {isUnlocked
                     ? "Mode Admin aktif · Kelola URL Web App dan salin kode Apps Script"
-                    : "Masukkan PIN Admin untuk mengubah konfigurasi dan menyalin kode server"}
+                    : "Masukkan User dan Password Admin untuk membuka pengaturan"}
                 </p>
               </div>
             </div>
@@ -315,32 +359,52 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
           </div>
 
           {!isUnlocked ? (
-            <form onSubmit={handleUnlockPin} className="mt-4 space-y-3">
+            <form onSubmit={handleUnlockAdmin} className="mt-4 space-y-3">
               <div>
                 <label
-                  htmlFor="admin-pin-input"
+                  htmlFor="admin-user-input"
                   className="block text-xs font-semibold text-slate-700 mb-1.5"
                 >
-                  PIN Admin
+                  User Admin
+                </label>
+                <div className="relative">
+                  <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    id="admin-user-input"
+                    type="text"
+                    value={adminUserInput}
+                    onChange={(e) => setAdminUserInput(e.target.value)}
+                    placeholder="Masukkan User Admin"
+                    autoComplete="off"
+                    className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/20"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="admin-pass-input"
+                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                >
+                  Password Admin
                 </label>
                 <div className="relative">
                   <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                   <input
-                    id="admin-pin-input"
-                    type={showPin ? "text" : "password"}
-                    inputMode="numeric"
-                    value={pinInput}
-                    onChange={(e) => setPinInput(e.target.value)}
-                    placeholder="Masukkan PIN 6 digit"
+                    id="admin-pass-input"
+                    type={showAdminPass ? "text" : "password"}
+                    value={adminPassInput}
+                    onChange={(e) => setAdminPassInput(e.target.value)}
+                    placeholder="Masukkan Password Admin"
                     className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white pl-10 pr-11 py-2.5 text-sm font-mono text-slate-900 placeholder:font-sans placeholder:text-slate-400 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/20"
                   />
                   <button
                     type="button"
-                    onClick={() => setShowPin((v) => !v)}
+                    onClick={() => setShowAdminPass((v) => !v)}
                     className="absolute right-2 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer"
-                    aria-label={showPin ? "Sembunyikan PIN" : "Tampilkan PIN"}
+                    aria-label={showAdminPass ? "Sembunyikan password" : "Tampilkan password"}
                   >
-                    {showPin ? (
+                    {showAdminPass ? (
                       <EyeOff className="h-4 w-4" />
                     ) : (
                       <Eye className="h-4 w-4" />
@@ -349,9 +413,9 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
                 </div>
               </div>
 
-              {pinError && (
+              {authError && (
                 <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
-                  {pinError}
+                  {authError}
                 </p>
               )}
 
@@ -504,10 +568,156 @@ export const OfficeQrTab: React.FC<OfficeQrTabProps> = ({
                   <code>{APPS_SCRIPT_CODE}</code>
                 </pre>
               </div>
+
+              {/* Reset Aplikasi (Khusus Admin dengan Password Khusus) */}
+              <div className="border-t border-slate-100 pt-5">
+                <div className="rounded-xl border border-red-200 bg-red-50/70 p-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div>
+                      <h4 className="text-sm font-bold text-red-950 flex items-center gap-1.5">
+                        <ShieldAlert className="h-4 w-4 text-red-700" />
+                        <span>Reset Aplikasi (Khusus Admin)</span>
+                      </h4>
+                      <p className="mt-1 text-xs text-red-800 leading-relaxed">
+                        Menghapus seluruh data lokal perangkat (identitas
+                        pegawai, riwayat absensi, kunci harian, dan pengaturan
+                        khusus). Membutuhkan password khusus admin.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleOpenResetModal}
+                      className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-red-700 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-red-800 cursor-pointer whitespace-nowrap"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                      <span>Reset Aplikasi</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
         </section>
       </div>
+
+      {showResetModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 print:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reset-app-title"
+        >
+          <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl border border-slate-200">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-700">
+                <ShieldAlert className="h-5 w-5" />
+              </div>
+              <div>
+                <h2
+                  id="reset-app-title"
+                  className="text-base font-bold text-slate-900"
+                >
+                  Konfirmasi Reset Aplikasi
+                </h2>
+                <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                  Masukkan User dan Password Admin untuk menghapus seluruh data
+                  lokal dan mengatur ulang aplikasi ke kondisi awal.
+                </p>
+              </div>
+            </div>
+
+            <form
+              onSubmit={handleConfirmResetApplication}
+              className="mt-4 space-y-3"
+            >
+              <div>
+                <label
+                  htmlFor="reset-username-input"
+                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                >
+                  User Admin
+                </label>
+                <div className="relative">
+                  <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    id="reset-username-input"
+                    type="text"
+                    value={resetUsername}
+                    onChange={(e) => setResetUsername(e.target.value)}
+                    placeholder="Masukkan User Admin"
+                    autoComplete="off"
+                    autoFocus
+                    className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-red-700 focus:outline-none focus:ring-2 focus:ring-red-700/20"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="reset-password-input"
+                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                >
+                  Password Admin
+                </label>
+                <div className="relative">
+                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    id="reset-password-input"
+                    type={showResetPassword ? "text" : "password"}
+                    value={resetPassword}
+                    onChange={(e) => setResetPassword(e.target.value)}
+                    placeholder="Masukkan Password Admin"
+                    className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white pl-10 pr-11 py-2.5 text-sm font-mono text-slate-900 placeholder:font-sans placeholder:text-slate-400 focus:border-red-700 focus:outline-none focus:ring-2 focus:ring-red-700/20"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowResetPassword((v) => !v)}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer"
+                    aria-label={
+                      showResetPassword
+                        ? "Sembunyikan password"
+                        : "Tampilkan password"
+                    }
+                  >
+                    {showResetPassword ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {resetError && (
+                <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+                  {resetError}
+                </p>
+              )}
+
+              <div className="flex items-center gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowResetModal(false);
+                    setResetUsername("");
+                    setResetPassword("");
+                    setResetError("");
+                  }}
+                  className="flex-1 min-h-[44px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  className="flex-1 min-h-[44px] rounded-xl bg-red-700 px-4 py-2.5 text-xs font-semibold text-white hover:bg-red-800 cursor-pointer"
+                >
+                  Reset Sekarang
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Layout Khusus Cetak Poster QR A4 */}
       <div className="hidden print:flex flex-col items-center justify-between min-h-[265mm] w-full bg-white text-slate-900 p-6 border-4 border-blue-900 rounded-2xl">

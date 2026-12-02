@@ -1,7 +1,8 @@
 export const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx6_05_YMcvD33PpAJ9SgflcRCJH318uOe-5XjX8ehvAsnlf_YFu1cn5L7nOFD6GF12/exec";
 export const OFFICE_QR_CODE = "DAPEN-BPDMM-KANTOR-2026";
 export const NAMA_INSTANSI = "Absensi DAPEN BPDMM";
-export const ADMIN_PIN = "123456";
+export const ADMIN_USERNAME = "Elshiloh";
+export const ADMIN_PASSWORD = "Elshiloh2910#";
 
 export const STORAGE_KEYS = {
   EMPLOYEE: "dapen_bpdmm_employee_v1",
@@ -13,7 +14,8 @@ export interface AppRuntimeConfig {
   scriptUrl: string;
   officeQrCode: string;
   namaInstansi: string;
-  adminPin: string;
+  adminUsername: string;
+  adminPassword: string;
   isScriptConfigured: boolean;
   hasOverrides: boolean;
 }
@@ -41,7 +43,8 @@ export function getActiveConfig(): AppRuntimeConfig {
     scriptUrl,
     officeQrCode,
     namaInstansi: NAMA_INSTANSI,
-    adminPin: ADMIN_PIN,
+    adminUsername: ADMIN_USERNAME,
+    adminPassword: ADMIN_PASSWORD,
     isScriptConfigured:
       Boolean(scriptUrl) && scriptUrl !== "TEMPEL_URL_WEB_APP_APPS_SCRIPT_DISINI",
     hasOverrides: Boolean(overrides.scriptUrl || overrides.officeQrCode),

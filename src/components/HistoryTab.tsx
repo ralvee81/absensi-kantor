@@ -1,18 +1,12 @@
-import React, { useMemo, useState } from "react";
-import { Calendar, CheckCircle2, Trash2 } from "lucide-react";
+import React, { useMemo } from "react";
+import { Calendar, CheckCircle2 } from "lucide-react";
 import { AttendanceRecord } from "../types";
 
 interface HistoryTabProps {
   records: AttendanceRecord[];
-  onClearHistory: () => void;
 }
 
-export const HistoryTab: React.FC<HistoryTabProps> = ({
-  records,
-  onClearHistory,
-}) => {
-  const [confirmClear, setConfirmClear] = useState(false);
-
+export const HistoryTab: React.FC<HistoryTabProps> = ({ records }) => {
   const stats = useMemo(() => {
     const total = records.length;
     const latestTime = records[0]?.jam ? `${records[0].jam} WIT` : "—";
@@ -45,52 +39,14 @@ export const HistoryTab: React.FC<HistoryTabProps> = ({
       </section>
 
       <section className="rounded-2xl bg-white p-4 sm:p-5 border border-slate-200 shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-base font-bold text-slate-900">
-              Riwayat Absensi Perangkat
-            </h2>
-            <p className="mt-0.5 text-xs text-slate-500">
-              Catatan kehadiran lokal yang tersimpan di peramban HP ini
-            </p>
-          </div>
-
-          {records.length > 0 && !confirmClear && (
-            <button
-              type="button"
-              onClick={() => setConfirmClear(true)}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-red-700 cursor-pointer"
-            >
-              <Trash2 className="h-3.5 w-3.5" />
-              <span>Hapus Riwayat</span>
-            </button>
-          )}
+        <div>
+          <h2 className="text-base font-bold text-slate-900">
+            Riwayat Absensi Perangkat
+          </h2>
+          <p className="mt-0.5 text-xs text-slate-500">
+            Catatan kehadiran lokal yang tersimpan di peramban HP ini
+          </p>
         </div>
-
-        {confirmClear && (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-900">
-            <span>Hapus seluruh riwayat lokal di perangkat ini?</span>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setConfirmClear(false)}
-                className="min-h-[36px] rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 cursor-pointer"
-              >
-                Batal
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  onClearHistory();
-                  setConfirmClear(false);
-                }}
-                className="min-h-[36px] rounded-lg bg-red-700 px-3 py-1.5 font-semibold text-white hover:bg-red-800 cursor-pointer"
-              >
-                Ya, Hapus
-              </button>
-            </div>
-          </div>
-        )}
 
         {records.length === 0 ? (
           <div className="mt-6 flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 py-10 px-4 text-center">
